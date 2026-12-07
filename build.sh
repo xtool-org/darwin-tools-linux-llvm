@@ -26,11 +26,12 @@ cmake --build build/cmake -j "$(nproc --all)" \
     -t install-dsymutil \
     -t install-lld \
     -t install-llvm-libtool-darwin \
-    -t install-llvm-lipo
+    -t install-llvm-lipo \
+    -t install-llvm-objcopy
 
 echo "[info] Staging..."
 
-for file in dsymutil lld llvm-libtool-darwin llvm-lipo; do
+for file in dsymutil lld llvm-libtool-darwin llvm-lipo llvm-objcopy; do
     build/cmake/bin/llvm-strip "${install}/bin/${file}"
     cp -aL "${install}/bin/${file}" "${stage}/"
 done
